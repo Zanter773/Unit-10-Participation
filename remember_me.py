@@ -22,9 +22,13 @@ def greet_user():
     """Greets the user by name"""
     path = Path('username.json')
     username = stored_username(path)
-    answer = input(f"Are you {username}? (y/n) ")
-    if username and answer == 'y':
-        print(f"Welcome back {username}.")
+    if username:
+        answer = input(f"Are you {username}? (y/n) ")
+        if answer == 'y':
+            print(f"Welcome back {username}.")
+        else:
+            username = get_new_username(path)
+            print(f"We'll remember when you come back {username}.")
     else:
         username = get_new_username(path)
         print(f"We'll remember when you come back {username}.")
