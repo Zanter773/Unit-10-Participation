@@ -12,17 +12,19 @@ def stored_username(path):
 
 def get_new_username(path):
     """Prompt for new username"""
-    username = input("What is your username?")
+    username = input("What is your username? ")
     contents = json.dumps(username)
     path.write_text(contents)
     return username
+
 
 def greet_user():
     """Greets the user by name"""
     path = Path('username.json')
     username = stored_username(path)
-    if username:
-        print(f'Welcome back {username}')
+    answer = input(f"Are you {username}? (y/n) ")
+    if username and answer == 'y':
+        print(f"Welcome back {username}.")
     else:
         username = get_new_username(path)
         print(f"We'll remember when you come back {username}.")
